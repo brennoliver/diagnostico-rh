@@ -1,0 +1,7 @@
+{
+  "name": "rh-com-proposito",
+  "private": true,
+  "description": "Dependências das funções em api/. O site continua estático, sem build.",
+  "engines": { "node": ">=20" },
+  "dependencies": { "nodemailer": "^11.1.0" }
+}

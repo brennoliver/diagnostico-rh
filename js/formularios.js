@@ -119,6 +119,40 @@ window.RH_CATEGORIAS = [
     ]
   }),
 
+  // Preenchido na página do curso (cursodisc/index.html), que grava com estes
+  // mesmos ids. Aqui fica só o catálogo, para as respostas aparecerem no painel.
+  {
+    id: 'disc_2027', categoria: 'campanhas', icone: 'brilho', pagina: '/cursodisc',
+    titulo: 'Formação DISC · Interesse',
+    tituloPublico: 'Formação em Analista Comportamental DISC',
+    descricao: 'Dois dias presenciais em Estância/SE. 27 e 28 de fevereiro de 2027.',
+    imagem: 'cursodisc/img/compartilhar.jpg',
+    publico: 'Interessados na formação', tempo: '1 minuto',
+    mapa: { company: ['empresa'], nome: ['nome'], cargo_setor: ['cargo', 'perfil'] },
+    secoes: [
+      { titulo: 'Seus dados', campos: [
+        { id: 'nome', tipo: 'texto', rotulo: 'Nome completo', obrigatorio: true },
+        { id: 'email', tipo: 'email', rotulo: 'E-mail', obrigatorio: true, largura: 2 },
+        { id: 'whatsapp', tipo: 'telefone', rotulo: 'WhatsApp', obrigatorio: true, largura: 2 },
+        { id: 'cidade', tipo: 'texto', rotulo: 'Cidade e estado', obrigatorio: true }
+      ]},
+      { titulo: 'Sobre você', campos: [
+        { id: 'perfil', tipo: 'select', rotulo: 'Você é', obrigatorio: true, opcoes: ['Empresário(a) ou empreendedor(a)', 'Profissional de Departamento Pessoal', 'Profissional de RH', 'Psicólogo(a)', 'Coach, mentor(a) ou consultor(a)', 'Estudante', 'Outro'] },
+        { id: 'empresa', tipo: 'texto', rotulo: 'Empresa ou instituição', largura: 2 },
+        { id: 'cargo', tipo: 'texto', rotulo: 'Cargo ou função', largura: 2 },
+        { id: 'equipe', tipo: 'select', rotulo: 'Você lidera uma equipe?', obrigatorio: true, opcoes: ['Não lidero equipe', 'Sim, até 5 pessoas', 'Sim, de 6 a 20 pessoas', 'Sim, mais de 20 pessoas'] }
+      ]},
+      { titulo: 'Sobre a formação', campos: [
+        { id: 'objetivo', tipo: 'select', rotulo: 'O que você mais busca na formação?', obrigatorio: true, opcoes: ['Entender melhor a minha equipe', 'Atuar como analista comportamental', 'Usar o DISC em seleção e desenvolvimento de pessoas', 'Usar o DISC com meus clientes ou pacientes', 'Começar na área de gestão de pessoas', 'Outro'] },
+        { id: 'conhece', tipo: 'select', rotulo: 'Você já conhece o DISC?', obrigatorio: true, opcoes: ['Ainda não conheço', 'Já ouvi falar', 'Já fiz o meu perfil', 'Já uso no trabalho'] },
+        { id: 'origem', tipo: 'select', rotulo: 'Como soube da formação?', obrigatorio: true, opcoes: ['Instagram', 'Anúncio', 'Indicação', 'WhatsApp', 'Marlon Mello', 'RH com Propósito', 'Outro'] },
+        { id: 'mensagem', tipo: 'textarea', rotulo: 'Quer perguntar algo?' },
+        { id: 'campanha', tipo: 'texto', rotulo: 'Campanha (preenchido pelo link)' },
+        { id: 'autorizado', tipo: 'consentimento', rotulo: 'Autorizo o contato por WhatsApp e e-mail sobre a formação.', obrigatorio: true }
+      ]}
+    ]
+  },
+
   // ─────────────────────────── PROGRAMA ───────────────────────────
   {
     id: 'pre_diagnostico', categoria: 'programa', icone: 'prancheta',

@@ -17,7 +17,6 @@ const CONFIG = {
   vagas: 16,
   whatsapp: "5579998027333",
   whatsappTexto: "(79) 99802-7333",
-  linkInscricao: "",
   endereco: "Av. Santa Cruz, 1123, Bairro Santa Cruz, Estância/SE",
   horarios: "",
   cargaHoraria: "16 horas",
@@ -151,7 +150,18 @@ form{background:#fff;color:var(--ink);border-radius:3px;padding:clamp(22px,3vw,3
 form :focus-visible{outline-color:#051938!important}
 .dark form .small{color:var(--soft)}
 label{font-weight:600;display:grid;gap:6px}
-input,select{width:100%;min-height:52px;padding:10px 14px;border:1.5px solid #6d7f9c;border-radius:3px;background:#fff;color:var(--ink);font:400 17px var(--text)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}
+label em{font-weight:400;color:var(--soft)}
+.so{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);border:0!important}
+#f{position:relative}
+.passos{display:flex;gap:6px}.passos i{flex:1;height:8px;transform:skewX(-20deg);background:var(--line);transition:background .35s}
+.passos i.on:nth-child(1){background:var(--d)}.passos i.on:nth-child(2){background:var(--i)}.passos i.on:nth-child(3){background:var(--s)}
+.ok{grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;font-weight:500;line-height:1.45;cursor:pointer}.ok input{width:24px;height:24px;min-height:24px;margin:0;accent-color:var(--deep)}
+textarea{resize:vertical}[aria-invalid=true]{border-color:#c22d1d!important;background:#fff4f2}
+.erro{color:#a92214;font-size:16px;font-weight:600}
+.nav2{display:flex;gap:10px}.nav2 .btn{flex:1}.nav2 .vol{flex:0 0 auto;background:var(--tint)}.btn[disabled]{opacity:.65;cursor:progress}
+.feito{background:#fff;color:var(--ink);border-radius:3px;padding:clamp(26px,4vw,48px);display:grid;gap:18px;justify-items:start}.feito:focus{outline:0}.feito h3{font-size:30px}.dark .feito .small{color:var(--soft)}
+input,select,textarea{width:100%;min-height:52px;padding:10px 14px;border:1.5px solid #6d7f9c;border-radius:3px;background:#fff;color:var(--ink);font:400 17px var(--text)}
 @media(max-width:860px){.oferta .w{grid-template-columns:minmax(0,1fr)}}
 
 .faq .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px clamp(32px,5vw,72px)}
@@ -174,7 +184,49 @@ footer .w{display:flex;flex-wrap:wrap;gap:32px 48px;justify-content:space-betwee
 #barra .btn{width:100%;min-height:52px}
 @media(max-width:760px){#barra.on{display:block}footer{padding-bottom:112px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* faq */
+@media(prefers-reduced-motion:no-preference){:root{interpolate-size:allow-keywords}.faq details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}.faq details[open]::details-content{height:auto}}
+/* animações: só com JavaScript e sem "reduzir movimento" (classe .an) */
+#lido{position:fixed;inset:0 0 auto;height:5px;z-index:6;transform-origin:0 0;scale:0 1;background:linear-gradient(90deg,var(--d) 25%,var(--i) 25% 50%,var(--s) 50% 75%,var(--c) 75%);pointer-events:none}
+@keyframes sobe{from{opacity:0;translate:0 26px}}
+@keyframes cresce{from{scale:1 0}}
+@keyframes boia{50%{translate:0 -9px}}
+@keyframes marca{from{background-size:0 100%}}
+@keyframes brilho{0%,72%{left:-45%}100%{left:125%}}
+@keyframes luz{50%{background-position:100% 0,0 0}}
+@keyframes surge{from{opacity:0;scale:.3}}
+@keyframes risca{from{stroke-dashoffset:60}}
+.an .dark:has(>header){background:radial-gradient(50% 80% at 75% 25%,#2f6fe055,transparent) 0 0/160% 100%,linear-gradient(100deg,#00288e 30%,#0b409b);animation:luz 14s ease-in-out infinite}
+.an .hero .w>div:first-child>*{animation:sobe .7s cubic-bezier(.2,.8,.2,1) backwards}
+.an .hero .w>div:first-child>:nth-child(2){animation-delay:.12s}.an .hero .w>div:first-child>:nth-child(3){animation-delay:.2s}.an .hero .w>div:first-child>:nth-child(4){animation-delay:.28s}.an .hero .w>div:first-child>:nth-child(5){animation-delay:.36s}
+.an .t{background-repeat:no-repeat;animation:marca .7s .55s ease-out backwards}
+.an .bars{translate:calc(var(--mx,0)*14px) 0;transition:translate .5s ease-out}
+.an .bars i{transform-origin:50% 100%;animation:cresce .9s calc(.15s + var(--k)*.13s) cubic-bezier(.2,1.25,.4,1) backwards}
+.an .bars b{animation:surge .5s calc(.75s + var(--k)*.13s) cubic-bezier(.2,1.5,.4,1) backwards,boia 4.5s calc(1.6s + var(--k)*.45s) ease-in-out infinite}
+.an .btn{position:relative;overflow:hidden;transition:background .2s,translate .2s,box-shadow .2s}
+.an .btn:hover{translate:0 -3px;box-shadow:0 10px 24px #05193840}.an .btn:active{translate:0 0}
+.an [data-cta=hero]::after,.an [data-cta=final]::after,.an #avancar::after{content:"";position:absolute;inset:0 auto 0 -45%;width:32%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);animation:brilho 5s 2s ease-in-out infinite backwards}
+.an nav a{background:linear-gradient(var(--cta),var(--cta)) 0 88%/0 3px no-repeat;transition:background-size .3s}.an nav a:hover{text-decoration:none;background-size:100% 3px}
+.an .rv{opacity:0;translate:var(--x,0) var(--y,30px);transition:opacity .7s var(--dl,0s),translate .8s var(--dl,0s) cubic-bezier(.2,.8,.2,1),scale .25s,box-shadow .25s}
+.an .rv.in{opacity:1;translate:0 0}
+.an .cols article{animation:sobe .5s calc(var(--k)*.09s) cubic-bezier(.2,.8,.2,1) backwards}
+.an .cols .f{transition:scale .25s}.an .cols article:hover .f{scale:1.04}
+.an .sit button{transition:background .25s,color .25s,translate .2s}.an .sit button:hover{translate:0 -2px}
+.an .quem article:hover,.an #prog dl div:hover{scale:1.025;box-shadow:0 14px 30px #0519382e;position:relative;z-index:1}
+.an #sala .pg,.an #sala .fl{opacity:0}
+.an #sala.in .pg{opacity:1;animation:surge .45s calc(var(--k)*.045s) cubic-bezier(.2,1.5,.4,1) backwards}
+.an #sala .fl{transform-box:fill-box;transform-origin:50% 100%}
+.an #sala.in .fl{opacity:1;animation:surge .45s calc(.9s + var(--k)*.5s) cubic-bezier(.2,1.4,.4,1) backwards,boia 5s calc(3s + var(--k)*.6s) ease-in-out infinite}
+.an .mold>*{transition:translate .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.an .mold:not(.in) .f1{translate:70px -50px;opacity:0}.an .mold:not(.in) .f2{translate:-70px 50px;opacity:0}.an .mold:not(.in) .foto{translate:0 40px;opacity:0}.an .mold:not(.in) figcaption{translate:-60px 0;opacity:0}
+.an .mold figcaption{transition-delay:.45s}.an .disc i{transform-origin:50% 100%;transition:scale .6s calc(.5s + var(--k)*.12s) cubic-bezier(.2,1.4,.4,1)}.an .mold:not(.in) .disc i{scale:1 0}
+.an .foto img{transition:scale .6s}.an .mold:hover .foto img{scale:1.04}
+.an .inc li::before{transition:scale .4s calc(var(--dl,0s) + .35s) cubic-bezier(.2,1.8,.4,1)}.an .inc li:not(.in)::before{scale:0}
+.an fieldset:not([hidden]){animation:sobe .4s cubic-bezier(.2,.8,.2,1) backwards}
+.an .feito{animation:surge .45s cubic-bezier(.2,1.2,.4,1) backwards}.an .tq{stroke-dasharray:60;animation:risca .5s .35s ease-out backwards}
+.an #barra.on{animation:sobe .35s ease-out}
 </style>
+<script>if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('an')</script>
 </head>
 <body>
 
@@ -192,7 +244,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:32px 48px;justify-content:space-betwee
     <a class="btn" href="#inscricao" data-cta="hero">Quero minha vaga na formação</a>
     <p class="small">27 e 28 de fevereiro de 2027, em Estância/SE. Turma de <span class="prov" data-c="vagas">16</span> pessoas.</p>
   </div>
-  <div class="bars" role="img" aria-label="Quatro barras inclinadas com as letras D, I, S e C: Dominância, Influência, Estabilidade e Conformidade"><i style="height:76%;background:var(--d)"><b>D</b><span>Dominância</span></i><i style="height:100%;background:var(--i);color:var(--ink)"><b>I</b><span>Influência</span></i><i style="height:66%;background:var(--s)"><b>S</b><span>Estabilidade</span></i><i style="height:88%;background:var(--c);color:var(--ink)"><b>C</b><span>Conformidade</span></i></div>
+  <div class="bars" role="img" aria-label="Quatro barras inclinadas com as letras D, I, S e C: Dominância, Influência, Estabilidade e Conformidade"><i style="--k:0;height:76%;background:var(--d)"><b>D</b><span>Dominância</span></i><i style="--k:1;height:100%;background:var(--i);color:var(--ink)"><b>I</b><span>Influência</span></i><i style="--k:2;height:66%;background:var(--s)"><b>S</b><span>Estabilidade</span></i><i style="--k:3;height:88%;background:var(--c);color:var(--ink)"><b>C</b><span>Conformidade</span></i></div>
 </div></section>
 </div>
 
@@ -245,7 +297,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:32px 48px;justify-content:space-betwee
   <figure class="mold">
     <i class="f1"></i><i class="f2"></i>
     <div class="foto"><img src="/cursodisc/img/marlon-mello.jpg" width="640" height="640" alt="Marlon Mello, facilitador da formação"></div>
-    <div class="disc" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="disc" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></div>
     <figcaption><strong>Marlon Mello</strong>Facilitador da formação</figcaption>
   </figure>
   <div>
@@ -263,13 +315,41 @@ footer .w{display:flex;flex-wrap:wrap;gap:32px 48px;justify-content:space-betwee
     <p class="small" id="pag" hidden></p>
     <ul class="inc"><li>Formação presencial com slides, exercícios e dinâmicas</li><li>Apostila</li><li>Certificado</li><li>Coffee break nos dois dias</li></ul>
   </div>
-  <form id="f">
-    <h3>Fale com a equipe para se inscrever</h3>
-    <label for="nome">Seu nome<input id="nome" name="nome" autocomplete="name"></label>
-    <label for="perfil">Você é<select id="perfil" name="perfil"><option value="">Escolha uma opção</option><option>Empresário(a) ou empreendedor(a)</option><option>Profissional de DP ou RH</option><option>Psicólogo(a)</option><option>Coach, mentor(a) ou consultor(a)</option><option>Estudante</option><option>Outro</option></select></label>
-    <a class="btn" id="zap" href="https://wa.me/5579998027333" target="_blank" rel="noopener" data-cta="oferta">Quero minha vaga</a>
-    <p class="small" id="nota">O botão abre o WhatsApp com a mensagem pronta. A equipe responde com o valor e as condições de inscrição. Esta página não guarda seus dados.</p>
+  <form id="f" novalidate>
+    <h3 id="ft">Inscreva seu interesse na formação</h3>
+    <div class="passos" id="passos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="small" id="pn" aria-live="polite">Etapa 1 de 3: seus dados</p>
+    <fieldset data-p="seus dados"><legend class="so">Seus dados</legend>
+      <label for="nome">Nome completo<input id="nome" name="nome" autocomplete="name" maxlength="120" required></label>
+      <label for="email">E-mail<input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required></label>
+      <label for="whatsapp">WhatsApp com DDD<input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(79) 90000-0000" maxlength="20" required></label>
+      <label for="cidade">Cidade e estado<input id="cidade" name="cidade" autocomplete="address-level2" placeholder="Ex.: Estância/SE" maxlength="80" required></label>
+    </fieldset>
+    <fieldset data-p="sobre você" hidden><legend class="so">Sobre você</legend>
+      <label for="perfil">Você é<select id="perfil" name="perfil" required><option value="">Escolha uma opção</option><option>Empresário(a) ou empreendedor(a)</option><option>Profissional de Departamento Pessoal</option><option>Profissional de RH</option><option>Psicólogo(a)</option><option>Coach, mentor(a) ou consultor(a)</option><option>Estudante</option><option>Outro</option></select></label>
+      <label for="empresa"><span>Empresa ou instituição <em>(opcional)</em></span><input id="empresa" name="empresa" autocomplete="organization" maxlength="120"></label>
+      <label for="cargo"><span>Cargo ou função <em>(opcional)</em></span><input id="cargo" name="cargo" autocomplete="organization-title" maxlength="80"></label>
+      <label for="equipe">Você lidera uma equipe?<select id="equipe" name="equipe" required><option value="">Escolha uma opção</option><option>Não lidero equipe</option><option>Sim, até 5 pessoas</option><option>Sim, de 6 a 20 pessoas</option><option>Sim, mais de 20 pessoas</option></select></label>
+    </fieldset>
+    <fieldset data-p="sobre a formação" hidden><legend class="so">Sobre a formação</legend>
+      <label for="objetivo">O que você mais busca na formação?<select id="objetivo" name="objetivo" required><option value="">Escolha uma opção</option><option>Entender melhor a minha equipe</option><option>Atuar como analista comportamental</option><option>Usar o DISC em seleção e desenvolvimento de pessoas</option><option>Usar o DISC com meus clientes ou pacientes</option><option>Começar na área de gestão de pessoas</option><option>Outro</option></select></label>
+      <label for="conhece">Você já conhece o DISC?<select id="conhece" name="conhece" required><option value="">Escolha uma opção</option><option>Ainda não conheço</option><option>Já ouvi falar</option><option>Já fiz o meu perfil</option><option>Já uso no trabalho</option></select></label>
+      <label for="origem">Como soube da formação?<select id="origem" name="origem" required><option value="">Escolha uma opção</option><option>Instagram</option><option>Anúncio</option><option>Indicação</option><option>WhatsApp</option><option>Marlon Mello</option><option>RH com Propósito</option><option>Outro</option></select></label>
+      <label for="mensagem"><span>Quer perguntar algo? <em>(opcional)</em></span><textarea id="mensagem" name="mensagem" rows="3" maxlength="800"></textarea></label>
+      <label class="ok" for="autorizado"><input id="autorizado" name="autorizado" type="checkbox" required><span>Autorizo o contato por WhatsApp e e-mail sobre a formação. Meus dados ficam na base da RH com Propósito e posso pedir a exclusão a qualquer momento.</span></label>
+    </fieldset>
+    <input class="so" name="site" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="erro" id="erro" role="alert" hidden></p>
+    <div class="nav2"><button type="button" class="btn vol" id="voltar" hidden>Voltar</button><button type="submit" class="btn" id="avancar">Continuar</button></div>
+    <p class="small" id="nota">Leva cerca de 1 minuto. Se preferir, <a id="zap" href="https://wa.me/5579998027333" target="_blank" rel="noopener" data-cta="oferta">fale direto pelo WhatsApp</a>.</p>
   </form>
+  <div class="feito" id="feito" tabindex="-1" hidden>
+    <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><path d="M12 4h64L68 76H4z" fill="#29abe2"/><path class="tq" d="M24 41l12 12 21-25" fill="none" stroke="#051938" stroke-width="7"/></svg>
+    <h3>Interesse registrado!</h3>
+    <p id="fmsg"></p>
+    <a class="btn" id="zap2" href="https://wa.me/5579998027333" target="_blank" rel="noopener" data-cta="depois">Adiantar a conversa no WhatsApp</a>
+    <p class="small">O interesse registrado ainda não garante a vaga. A inscrição é confirmada com a equipe.</p>
+  </div>
 </div></section>
 
 <section class="faq" id="duvidas"><div class="w">
@@ -299,6 +379,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:32px 48px;justify-content:space-betwee
 </div></footer>
 <div id="barra"><a class="btn" href="#inscricao" data-cta="barra">Quero minha vaga na formação</a></div>
 
+<script src="/js/config.js"></script>
+<script src="/js/api.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],C=CONFIG,B=document.body;
@@ -315,8 +397,8 @@ $$('[data-q]').forEach(d=>{const t=resp[d.dataset.q],p=d.querySelector('p');p.te
 const y=k=>150+(l<2?0:k*(290/(l-1)));
 for(let k=0;k<l;k++){W.push([52,y(k),90,k%4]);W.push([588,y(k),-90,(k+1)%4])}
 for(let k=0;k<b;k++)W.push([130+k*(380/(b-1)),548,0,(k+2)%4]);
-const gente=(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-23" y="-2" width="46" height="27" rx="10" fill="#5f86cf"/><ellipse rx="25" ry="14" fill="${c}"/><circle cy="-3" r="12" fill="#051938"/><circle cy="-3" r="9" fill="${c}"/></g>`;
-const fala=(x,y,w,t,c,dir)=>`<path d="${dir<0?`M${x+4} ${y+14}l-20 12 20 12z`:`M${x+w-4} ${y+14}l20 12-20 12z`}" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="54" rx="14" fill="${c}"/><text x="${x+w/2}" y="${y+35}" text-anchor="middle" font-size="24" fill="${/--[ds]/.test(c)?'#fff':'#051938'}">${t}</text>`;
+let np=0,nf=0;const gente=(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g class="pg" style="--k:${np++}"><rect x="-23" y="-2" width="46" height="27" rx="10" fill="#5f86cf"/><ellipse rx="25" ry="14" fill="${c}"/><circle cy="-3" r="12" fill="#051938"/><circle cy="-3" r="9" fill="${c}"/></g></g>`;
+const fala=(x,y,w,t,c,dir)=>`<g class="fl" style="--k:${nf++}"><path d="${dir<0?`M${x+4} ${y+14}l-20 12 20 12z`:`M${x+w-4} ${y+14}l20 12-20 12z`}" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="54" rx="14" fill="${c}"/><text x="${x+w/2}" y="${y+35}" text-anchor="middle" font-size="24" fill="${/--[ds]/.test(c)?'#fff':'#051938'}">${t}</text></g>`;
 $('#sala').innerHTML=`<rect width="640" height="590" fill="#0b409b"/>
 <rect x="180" y="16" width="280" height="12" rx="6" fill="#fff"/><path d="M190 28h260l34 46H156z" fill="#fff" opacity=".1"/>
 ${gente(320,72,180,'#fff')}
@@ -331,29 +413,69 @@ const P=[['D','Dominância','--d'],['I','Influência','--i'],['S','Estabilidade'
 const S=[['O prazo foi antecipado',[['Certo. O que a gente corta para entregar?','Dê autonomia e deixe claro o resultado esperado.'],['Vamos chamar todo mundo e resolver juntos!','Aproveite a energia e combine quem faz o quê.'],['Dá para fazer, mas preciso saber o que muda.','Explique o motivo e apresente a mudança em etapas.'],['Com esse prazo, onde fica a revisão?','Mostre os critérios e o que não pode falhar.']]],
 ['Chegou uma crítica ao trabalho',[['Direto ao ponto: o que precisa mudar?','Seja objetivo e fale do resultado.'],['Poxa, achei que você tinha gostado…','Reconheça o esforço antes de entrar no ajuste.'],['Entendi. Vou pensar e volto com você.','Converse em particular e dê tempo para a resposta.'],['Pode me mostrar um exemplo?','Traga fatos e exemplos, sem generalizar.']]],
 ['Entrou alguém novo na equipe',[['Ótimo. Já pode assumir este projeto.','Lembre de combinar também o acompanhamento.'],['Bem-vindo! Vem almoçar com a gente.','Peça ajuda na integração com a equipe.'],['Senta aqui, eu te mostro com calma.','Reserve um tempo na agenda para esse apoio.'],['Este é o passo a passo. Leia antes de começar.','Peça ajuda para documentar o processo.']]]];
-const pinta=k=>{$('#cols').innerHTML=P.map((p,i)=>`<article><div class="f" style="background:var(${p[2]});color:${i%2?'#051938':'#fff'}"><b class="l" aria-hidden="true">${p[0]}</b><h3>${p[1]}</h3></div><q>${S[k][1][i][0]}</q><p>Como conduzir: ${S[k][1][i][1].replace(/^./,c=>c.toLowerCase())}</p></article>`).join('');
+const pinta=k=>{$('#cols').innerHTML=P.map((p,i)=>`<article style="--k:${i}"><div class="f" style="background:var(${p[2]});color:${i%2?'#051938':'#fff'}"><b class="l" aria-hidden="true">${p[0]}</b><h3>${p[1]}</h3></div><q>${S[k][1][i][0]}</q><p>Como conduzir: ${S[k][1][i][1].replace(/^./,c=>c.toLowerCase())}</p></article>`).join('');
 $$('#sit button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
 $('#sit').innerHTML=S.map(s=>`<button type="button">${s[0]}</button>`).join('');
 $$('#sit button').forEach((b,i)=>b.onclick=()=>pinta(i));pinta(0);
 
-/* inscrição */
-const org=new URLSearchParams(location.search).get('utm_source');
+/* interesse: grava no sistema da RH com Propósito (formulário disc_2027) e pede o e-mail de confirmação */
+const q=new URLSearchParams(location.search),org=q.get('utm_source'),F=$('#f'),E=$('#erro'),passos=$$('#f fieldset');let et=0;
 const link=()=>{const n=$('#nome').value.trim(),p=$('#perfil').value;
  const m=`Olá!${n?` Meu nome é ${n}.`:''}${p?` Perfil: ${p}.`:''} Quero participar da Formação em Analista Comportamental DISC, dias 27 e 28 de fevereiro de 2027. Podem me enviar o valor e as condições de inscrição?${org?` (Origem: ${org})`:''}`;
- $('#zap').href=C.linkInscricao||`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`};
-$('#f').addEventListener('input',link);$('#f').addEventListener('change',link);link();
-$('#f').addEventListener('submit',e=>{e.preventDefault();$('#zap').click()});
+ $('#zap').href=$('#zap2').href=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`};
+F.addEventListener('input',e=>{if(e.target.id==='whatsapp'){const d=e.target.value.replace(/\D/g,'').replace(/^55(?=\d{10,})/,'').slice(0,11);if(e.inputType!=='deleteContentBackward')e.target.value=d.length>2?`(${d.slice(0,2)}) `+(d.length>6?d.slice(2,d.length>10?7:6)+'-'+d.slice(d.length>10?7:6):d.slice(2)):d}
+ e.target.removeAttribute('aria-invalid');E.hidden=true;link()});link();
+const falha=c=>{const v=c.value.trim();
+ if(c.type==='checkbox')return c.required&&!c.checked?'Marque a autorização para podermos responder.':'';
+ if(c.required&&!v)return 'Preencha os campos destacados para continuar.';
+ if(c.id==='nome'&&v.length<3)return 'Escreva o seu nome completo.';
+ if(c.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'Confira o e-mail. É por ele que você recebe a confirmação.';
+ if(c.type==='tel'&&!/^\d{10,11}$/.test(v.replace(/\D/g,'')))return 'Confira o WhatsApp, com DDD.';
+ return ''};
+const valida=f=>{let p=null;f.querySelectorAll('input,select,textarea').forEach(c=>{const m=falha(c);m?c.setAttribute('aria-invalid','true'):c.removeAttribute('aria-invalid');if(m&&!p)p=[c,m]});
+ if(p){E.textContent=p[1];E.hidden=false;p[0].focus()}else E.hidden=true;return !p};
+const vai=n=>{et=n;passos.forEach((f,i)=>f.hidden=i!==n);$$('#passos i').forEach((x,i)=>x.classList.toggle('on',i<=n));$('#pn').textContent=`Etapa ${n+1} de 3: ${passos[n].dataset.p}`;
+ $('#voltar').hidden=!n;$('#avancar').textContent=n===2?'Enviar meu interesse':'Continuar';E.hidden=true;
+ const c=passos[n].querySelector('input,select');c.focus({preventScroll:true});if(F.getBoundingClientRect().top<0)F.scrollIntoView({block:'start'})};
+$('#voltar').onclick=()=>vai(et-1);
+F.addEventListener('submit',async e=>{e.preventDefault();if(!valida(passos[et]))return;if(et<2)return vai(et+1);
+ if($('#site').value)return;
+ const b=$('#avancar'),d={};['nome','email','whatsapp','cidade','perfil','empresa','cargo','equipe','objetivo','conhece','origem','mensagem'].forEach(k=>{const v=$('#'+k).value.trim();if(v)d[k]=v});
+ d.autorizado=true;const u=['utm_source','utm_medium','utm_campaign','utm_content'].map(k=>q.get(k)&&k.slice(4)+': '+q.get(k).slice(0,80)).filter(Boolean).join(', ');if(u)d.campanha=u;
+ b.disabled=true;b.textContent='Enviando…';
+ try{await RH.salvarResposta({section:'disc_2027',company:d.empresa||'',nome:d.nome,cargo_setor:d.cargo||d.perfil,r1:d})}
+ catch(x){b.disabled=false;b.textContent='Enviar meu interesse';E.textContent='Não foi possível enviar agora. Tente de novo ou fale com a equipe pelo WhatsApp, no link abaixo. Suas respostas continuam aqui.';E.hidden=false;return}
+ dataLayer.push({event:'interesse_enviado'});
+ const nomes={nome:'Nome',email:'E-mail',whatsapp:'WhatsApp',cidade:'Cidade',perfil:'Perfil',empresa:'Empresa',cargo:'Cargo',equipe:'Lidera equipe',objetivo:'Objetivo',conhece:'Conhece o DISC',origem:'Como soube',mensagem:'Mensagem',campanha:'Campanha'};
+ RH.enviarEmail({subject:'[Formação DISC] Novo interesse: '+d.nome,message:Object.keys(nomes).filter(k=>d[k]).map(k=>nomes[k]+': '+d[k]).join('\n'),from_name:'Formação DISC · Página do curso'});
+ let ok=false;try{const a=await fetch('/api/confirmacao-disc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:d.nome,email:d.email}),signal:AbortSignal.timeout(12000)});ok=a.ok}catch(x){}
+ $('#fmsg').textContent=d.nome.split(' ')[0]+(ok?', enviamos a confirmação para '+d.email+'. Se não aparecer, olhe também o spam. ':', recebemos os seus dados. ')+'A equipe vai falar com você pelo WhatsApp com o valor e as condições de inscrição.';
+ F.hidden=true;const f=$('#feito');f.hidden=false;f.focus({preventScroll:true});f.scrollIntoView({block:'center'})});
 $('#tel').href='https://wa.me/'+C.whatsapp;$('#tel').textContent='WhatsApp '+C.whatsappTexto;
-if(C.linkInscricao){$('#nota').textContent='O botão abre a página de inscrição.';$$('#f label').forEach(l=>l.hidden=true)}
 
 /* barra do celular */
 const vis=new Set,io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));$('#barra').classList.toggle('on',!vis.size)});
 [$('.hero'),$('.oferta'),$('.fim')].forEach(e=>io.observe(e));
 
+/* animações de entrada, contadores e barra de leitura */
+if(document.documentElement.classList.contains('an')){
+ const v=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;v.unobserve(e.target);e.target.classList.add('in');const f=e.target._f;f&&f()}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+ const entra=(sel,o={})=>$$(sel).forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--dl',(i%(o.n||6))*(o.d??.09)+'s');if(o.x){e.style.setProperty('--x',o.x);e.style.setProperty('--y','0')}v.observe(e)});
+ entra('.facts dl>div');entra('.dor .w>div');entra('.dor li',{x:'36px'});entra('.reac .w:first-child>*');entra('.sai h2,.quem h2,.faq h2,.fim h2,.fac h2');entra('.sai ol li',{x:'36px'});entra('#prog dl>div');
+ entra('.quem article',{n:3});entra('.fac .w>div>p,.fac .cred li');entra('.num>div');entra('.oferta .w>div:first-child>h2,.oferta .preco');entra('.inc li',{x:'-28px'});entra('.faq details');entra('.fim .w>div>p,.fim .btn');
+ const F2=$('#f');F2.classList.add('rv');v.observe(F2);
+ [$('.mold'),$('#sala')].forEach(e=>v.observe(e));
+ let k=0;$$('#sit button').forEach((b,i)=>b.addEventListener('click',()=>k=i));const cols=$('#cols');cols._f=()=>pinta(k);v.observe(cols);
+ const conta=(e,no)=>{const t=no.textContent,m=t.match(/[\d.]+/);if(!m)return;const fim=+m[0].replace(/\./g,'');v.observe(e);const ant=e._f;e._f=()=>{ant&&ant();const t0=performance.now(),d=1300;const q=n=>{const x=Math.min(1,(n-t0)/d);no.textContent=x<1?t.replace(m[0],Math.round(fim*(1-(1-x)**3)).toLocaleString('pt-BR')):t;if(x<1)requestAnimationFrame(q)};requestAnimationFrame(q)}};
+ $$('.num>div').forEach(e=>conta(e,e.querySelector('dd')));conta($('.oferta .preco'),$('.oferta .preco [data-c]'));
+ const l=document.createElement('div');l.id='lido';l.setAttribute('aria-hidden','true');B.append(l);let on=0;const le=()=>{on=0;l.style.scale=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+' 1'};addEventListener('scroll',()=>{on||(on=requestAnimationFrame(le))},{passive:true});
+ if(matchMedia('(hover:hover)').matches)$('.hero').addEventListener('pointermove',e=>$('.bars').style.setProperty('--mx',(e.clientX/innerWidth-.5)*2));
+}
+
 /* medição: só carrega se CONFIG.gtm estiver preenchido */
 window.dataLayer=window.dataLayer||[];
 if(C.gtm&&!C.revisao){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+C.gtm;document.head.append(s)}
-$$('[data-cta]').forEach(a=>a.addEventListener('click',()=>dataLayer.push({event:a.id==='zap'?'inscricao_click':'cta_click',local:a.dataset.cta})));
+$$('[data-cta]').forEach(a=>a.addEventListener('click',()=>dataLayer.push({event:a.id.startsWith('zap')?'whatsapp_click':'cta_click',local:a.dataset.cta})));
 
 /* dados para o Google, só na página no ar */
 if(!C.revisao){const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'EducationEvent',name:'Formação em Analista Comportamental DISC',startDate:'2027-02-27',endDate:'2027-02-28',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:{'@type':'Place',name:'Vila Office',address:{'@type':'PostalAddress',streetAddress:C.endereco||undefined,addressLocality:'Estância',addressRegion:'SE',addressCountry:'BR'}},organizer:{'@type':'Organization',name:'Vila Office'}});document.head.append(s)}

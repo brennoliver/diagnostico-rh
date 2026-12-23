@@ -22,7 +22,7 @@ for (const form of ctx.window.RH_FORMULARIOS) {
   if (form.interno) continue;
   const titulo = (form.tituloPublico || form.titulo) + ' — RH com Propósito';
   const desc = (form.descricao || form.intro || '').replace(/\s+/g, ' ').slice(0, 180);
-  const alvo = `../f/?f=${form.id}`;
+  const alvo = form.pagina ? `${form.pagina}?` : `../f/?f=${form.id}`; // pagina: formulário com página própria
   const imagem = `${SITE}/${form.imagem || 'img/og.png'}`;
   writeFileSync(`r/${form.id}.html`, `<!DOCTYPE html>
 <html lang="pt-BR">
