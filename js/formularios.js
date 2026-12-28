@@ -153,6 +153,31 @@ window.RH_CATEGORIAS = [
     ]
   },
 
+  // Preenchido na página do calendário (calendario2027/index.html), que grava com
+  // estes mesmos ids. Aqui fica só o catálogo, para os cadastros aparecerem no painel.
+  {
+    id: 'calendario_2027', categoria: 'campanhas', icone: 'agenda', pagina: '/calendario2027',
+    titulo: 'Calendário de Endomarketing 2027 · Cadastro',
+    tituloPublico: 'Calendário de Endomarketing 2027 grátis',
+    descricao: '214 datas com ideia de ação e 48 mensagens prontas para a sua equipe.',
+    imagem: 'calendario2027/compartilhar.jpg',
+    publico: 'RH, donos e lideranças que querem o calendário', tempo: '1 minuto',
+    mapa: { company: ['empresa'], nome: ['nome'], cargo_setor: ['funcao'] },
+    secoes: [
+      { titulo: 'Cadastro', campos: [
+        { id: 'nome', tipo: 'texto', rotulo: 'Nome', obrigatorio: true },
+        { id: 'email', tipo: 'email', rotulo: 'E-mail', obrigatorio: true, largura: 2 },
+        { id: 'whatsapp', tipo: 'telefone', rotulo: 'WhatsApp', obrigatorio: true, largura: 2 },
+        { id: 'empresa', tipo: 'texto', rotulo: 'Nome da empresa', obrigatorio: true },
+        { id: 'funcao', tipo: 'texto', rotulo: 'Função', obrigatorio: true, largura: 2 },
+        { id: 'colaboradores', tipo: 'select', rotulo: 'Quantidade de colaboradores', obrigatorio: true, largura: 2, opcoes: ['1 a 9', '10 a 49', '50 a 99', '100 a 499', '500 ou mais'] },
+        { id: 'ajuda', tipo: 'checkbox', rotulo: 'Em que quer ajuda em 2027?', opcoes: ['Organizar o RH', 'Treinar líderes e equipe', 'Atrair clientes no Instagram'] },
+        { id: 'campanha', tipo: 'texto', rotulo: 'Campanha (preenchido pelo link)' },
+        { id: 'novidades', tipo: 'consentimento', rotulo: 'Quero receber dicas e ofertas do RH com Propósito e da B.Mídia por e-mail e WhatsApp.' }
+      ]}
+    ]
+  },
+
   // ─────────────────────────── PROGRAMA ───────────────────────────
   {
     id: 'pre_diagnostico', categoria: 'programa', icone: 'prancheta',

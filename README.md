@@ -31,6 +31,8 @@ js/cartilha.js            Gera a Cartilha de Cultura em HTML para imprimir
 css/rh.css                Visual do sistema (claro, verde e dourado da marca)
 css/base.css              Cores da marca usadas pelos materiais e slides
 cursodisc/                Página da Formação DISC (link /cursodisc); grava no formulário disc_2027
+calendario2027/           Calendário de Endomarketing 2027, com a B.Mídia (link /calendario2027);
+                          o cadastro grava no formulário calendario_2027 e libera calendario.html
 api/confirmacao-disc.js   Envia o e-mail de confirmação do interesse (variáveis GMAIL_USER e GMAIL_PASS)
 supabase/*.sql            Migrações do banco (não são publicadas)
 tools/gerar-atalhos.mjs   Recria os links curtos em r/
