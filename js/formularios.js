@@ -159,7 +159,7 @@ window.RH_CATEGORIAS = [
     id: 'calendario_2027', categoria: 'campanhas', icone: 'agenda', pagina: '/calendario2027',
     titulo: 'Calendário de Endomarketing 2027 · Cadastro',
     tituloPublico: 'Calendário de Endomarketing 2027 grátis',
-    descricao: '214 datas com ideia de ação e 48 mensagens prontas para a sua equipe.',
+    descricao: '213 datas com ideia de ação e 47 mensagens prontas para a sua equipe.',
     imagem: 'calendario2027/compartilhar.jpg',
     publico: 'RH, donos e lideranças que querem o calendário', tempo: '1 minuto',
     mapa: { company: ['empresa'], nome: ['nome'], cargo_setor: ['funcao'] },
